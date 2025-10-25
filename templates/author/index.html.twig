@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+{% block body %}
+<table>
+<tr>
+<td>username</td>
+<td>email</td>
+<td>Actions</td>
+{% for author in authors %}
+<tr>
+<td>{{author.username}}</td>
+<td>{{author.email}}</td>
+<td><a href="{{ path('author_edit', { id: author.id }) }}">edit</a></td>
+<td><a href="{{ path('delete_author', { id: author.id }) }}">delete</a></td>
+</tr>
+{% endfor %}
+</table>
+
+{% endblock %}
